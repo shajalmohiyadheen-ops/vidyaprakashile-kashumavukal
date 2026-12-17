@@ -21,23 +21,23 @@ body{background:linear-gradient(180deg,#8fd0f0 0%,#bfe6f5 55%,#7cc05e 100%);font
 .leaf.flipped{transform:rotateY(-180deg)}
 .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;background:#fffdf8}
 .face.back{transform:rotateY(180deg)}
-.page{position:absolute;inset:0;background:#fffdf8;padding:52px 40px 50px}
+.page{position:absolute;inset:0;background:#fff;padding:52px 40px 50px}
 .page::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(60,40,10,.10),rgba(0,0,0,0) 6%,rgba(0,0,0,0) 95%,rgba(60,40,10,.04))}
 .back .page::after{background:linear-gradient(270deg,rgba(60,40,10,.10),rgba(0,0,0,0) 6%,rgba(0,0,0,0) 95%,rgba(60,40,10,.04))}
 .img{position:absolute;inset:0;background:#fffdf8}
 .img img{width:100%;height:100%;object-fit:cover;display:block}
 .hdr{position:absolute;top:22px;left:0;right:0;text-align:center;font-size:12px;color:#a08c6a}
 .num{position:absolute;bottom:22px;left:0;right:0;text-align:center;font-size:13px;color:#a08c6a}
-.body{font-size:16px;line-height:1.75;color:#1c1c1c}
+.body{font-size:16px;line-height:1.9;color:#2a2a2a;font-weight:400;text-align:left}
 .body p{margin:0 0 12px}
-.body .poem{font-weight:700;text-align:center;color:var(--green);margin:16px 0 18px;line-height:1.9}
-.body h2{font-weight:700;font-size:13px;color:var(--accent);text-align:center;margin:0 0 2px;letter-spacing:.3px}
-.body h3{font-weight:700;font-size:30px;text-align:center;margin:0 0 24px;color:#1c1c1c}
+.body .poem{font-weight:700;text-align:left;color:#7a1f2b;margin:16px 0 18px;line-height:1.9}
+.body h2{text-align:right;margin:6px 0 18px;line-height:1}.body h2 small{display:block;font-size:14px;font-weight:400;color:#8a6a6e;margin-bottom:4px}.body h2 big{display:block;font-size:64px;font-weight:700;color:#7a1f2b;line-height:1}
+.body h3{font-weight:700;font-size:28px;text-align:left;margin:0 0 22px;color:#1c1c1c;line-height:1.3}
 .page.toc{background:#fff;padding:40px 34px 40px}
-.toc .top{font-size:13px;font-weight:700;color:#3b5b3f}
+.toc .top{font-size:13px;font-weight:700;color:#7a1f2b}
 .toc h1{font-size:34px;font-weight:700;color:#1f2320;margin:14px 0 26px;line-height:1.2}
 .toc a{display:flex;gap:30px;align-items:baseline;padding:16px 0;border-bottom:1px dotted #c8c8c8;color:#232323;text-decoration:none;font-size:17px;font-weight:400}
-.toc a b{color:#3b5b3f;font-weight:700;min-width:16px;font-size:17px}
+.toc a b{color:#7a1f2b;font-weight:700;min-width:16px;font-size:17px}
 .toc a span{flex:1}
 .blank{position:absolute;inset:0;background:#f7f1e4}
 .backcover{position:absolute;inset:0;background:linear-gradient(180deg,#8fd0f0,#7cc05e);display:flex;align-items:center;justify-content:center;color:#fff;text-align:center;padding:60px;font-size:24px;font-weight:700;text-shadow:0 2px 8px rgba(0,0,0,.25)}
@@ -62,7 +62,7 @@ let PAGES=[], mode='', leaves=[], current=0, lastPage=0;
 const $=id=>document.getElementById(id);
 const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function blocksOf(s,i){
-  const b=[s.about?`<h3>${esc(s.title)}</h3>`:`<h2>അധ്യായം ${i}</h2><h3>${esc(s.title)}</h3>`];
+  const b=[s.about?`<h3>${esc(s.title)}</h3>`:`<h2><small>കഥ</small><big>${i}</big></h2><h3>${esc(s.title)}</h3>`];
   for(const p of s.paras) b.push(typeof p==='string'?`<p>${esc(p)}</p>`:`<p class="poem">${p.poem.map(esc).join('<br>')}</p>`);
   return b;
 }
