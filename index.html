@@ -55,6 +55,8 @@ button:disabled{opacity:.35;cursor:default}
   <button id="next" aria-label="Next page">›</button>
   <a class="btn dl" href="book.pdf?v=1797792598" download aria-label="Download PDF">⬇<span>&nbsp;PDF</span></a>
 </div>
+<script>window.goatcounter={no_onload:false};</script>
+<script data-goatcounter="https://kashumavukal.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script src="page-flip.browser.js"></script>
 <script>
 const IMGS=["pages/p-001.jpg?v=1797792598","pages/p-002.jpg?v=1797792598","pages/p-003.jpg?v=1797792598","pages/p-004.jpg?v=1797792598","pages/p-005.jpg?v=1797792598","pages/p-006.jpg?v=1797792598","pages/p-007.jpg?v=1797792598","pages/p-008.jpg?v=1797792598","pages/p-009.jpg?v=1797792598","pages/p-010.jpg?v=1797792598","pages/p-011.jpg?v=1797792598","pages/p-012.jpg?v=1797792598","pages/p-013.jpg?v=1797792598","pages/p-014.jpg?v=1797792598","pages/p-015.jpg?v=1797792598","pages/p-016.jpg?v=1797792598","pages/p-017.jpg?v=1797792598","pages/p-018.jpg?v=1797792598","pages/p-019.jpg?v=1797792598","pages/p-020.jpg?v=1797792598","pages/p-021.jpg?v=1797792598","pages/p-022.jpg?v=1797792598","pages/p-023.jpg?v=1797792598","pages/p-024.jpg?v=1797792598","pages/p-025.jpg?v=1797792598","pages/p-026.jpg?v=1797792598","pages/p-027.jpg?v=1797792598","pages/p-028.jpg?v=1797792598","pages/p-029.jpg?v=1797792598","pages/p-030.jpg?v=1797792598","pages/p-031.jpg?v=1797792598","pages/p-032.jpg?v=1797792598","pages/p-033.jpg?v=1797792598","pages/p-034.jpg?v=1797792598","pages/p-035.jpg?v=1797792598"];
@@ -77,6 +79,7 @@ function build(){
   pf.loadFromHTML(document.querySelectorAll('#book .page'));
   pf.on('flip',upd);pf.on('changeOrientation',upd);upd();
 }
+const seen={};
 function upd(){
   const i=pf.getCurrentPageIndex(), n=pf.getPageCount();
   document.getElementById('count').textContent=(i+1)+' / '+n;
@@ -84,6 +87,7 @@ function upd(){
   document.getElementById('next').disabled=i>=n-1;
   document.getElementById('go').hidden=i!==0;document.getElementById('sl').hidden=i===0;document.getElementById('sr').hidden=i===0||i>=n-1;
   try{history.replaceState(null,'','#p'+(i+1))}catch(e){}
+  try{if(window.goatcounter&&goatcounter.count&&i>0&&!seen[i]){seen[i]=1;goatcounter.count({path:location.pathname.replace(/index\.html$/,'')+'page-'+(i+1),title:'Page '+(i+1),event:true})}}catch(e){}
 }
 document.getElementById('prev').onclick=()=>pf.flipPrev();
 document.getElementById('next').onclick=()=>pf.flipNext();
