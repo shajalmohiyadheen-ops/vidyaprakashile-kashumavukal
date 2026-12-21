@@ -37,6 +37,7 @@ button:disabled{opacity:.35;cursor:default}
 .nav.l{left:8px}.nav.r{right:8px}
 @keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(4px)}}
 @media (max-width:520px){.btn.dl span{display:none}}
+.page{position:relative}.toclink{position:absolute;display:block;z-index:5;cursor:pointer;border-radius:4px}.toclink:hover{background:rgba(122,31,43,.07)}
 </style>
 <link rel="stylesheet" href="stPageFlip.css">
 </head>
@@ -53,7 +54,7 @@ button:disabled{opacity:.35;cursor:default}
   <button id="prev" aria-label="Previous page">‹</button>
   <div class="count" id="count">1 / 40</div>
   <button id="next" aria-label="Next page">›</button>
-  <a class="btn dl" href="book.pdf?v=1797849734" download aria-label="Download PDF">⬇<span>&nbsp;PDF</span></a>
+  <a class="btn dl" href="book.pdf?v=1797861715" download aria-label="Download PDF">⬇<span>&nbsp;PDF</span></a>
 </div>
 <script>window.goatcounter={no_onload:false};</script>
 <script data-goatcounter="https://kashumavukal.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
@@ -72,6 +73,8 @@ function dims(){
 let pf, d=dims();
 const bookEl=document.getElementById('book');
 IMGS.forEach((src,i)=>{const p=document.createElement('div');p.className='page';p.dataset.density=(i===0||i===IMGS.length-1)?'hard':'soft';const im=document.createElement('img');im.alt='';im.loading=i<6?'eager':'lazy';im.decoding='async';im.src=src;p.appendChild(im);bookEl.appendChild(p);});
+const LINKS=[{"pg": 3, "x": 0.1094, "y": 0.1842, "w": 0.78, "h": 0.0474, "to": 4}, {"pg": 3, "x": 0.1094, "y": 0.2316, "w": 0.78, "h": 0.0474, "to": 6}, {"pg": 3, "x": 0.1094, "y": 0.279, "w": 0.78, "h": 0.0474, "to": 9}, {"pg": 3, "x": 0.1094, "y": 0.3264, "w": 0.78, "h": 0.0474, "to": 13}, {"pg": 3, "x": 0.1094, "y": 0.3738, "w": 0.78, "h": 0.0474, "to": 18}, {"pg": 3, "x": 0.1094, "y": 0.4212, "w": 0.78, "h": 0.0474, "to": 24}, {"pg": 3, "x": 0.1094, "y": 0.4686, "w": 0.78, "h": 0.0474, "to": 28}, {"pg": 3, "x": 0.1094, "y": 0.516, "w": 0.78, "h": 0.0474, "to": 30}, {"pg": 3, "x": 0.1094, "y": 0.5634, "w": 0.78, "h": 0.0474, "to": 35}];
+LINKS.forEach(l=>{const a=document.createElement('a');a.className='toclink';a.href='#p'+(l.to+1);Object.assign(a.style,{left:l.x*100+'%',top:l.y*100+'%',width:l.w*100+'%',height:l.h*100+'%'});a.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();pf.turnToPage(l.to);upd();});bookEl.children[l.pg].appendChild(a);});
 function build(){
   d=dims();
   bookEl.style.width=(d.portrait?d.w:d.w*2)+'px';bookEl.style.height=d.h+'px';const st=document.getElementById('stage');st.style.width=bookEl.style.width;st.style.height=bookEl.style.height;
